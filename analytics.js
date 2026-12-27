@@ -11,12 +11,15 @@ function findWhatsAppLink(target) {
 }
 
 function handleWhatsAppClick(event) {
+  if (event.elRobleWhatsAppTracked) return;
+
   const whatsappLink = findWhatsAppLink(event.target);
   if (!whatsappLink) return;
 
   const ctaLocation = whatsappLink.dataset.ctaLocation;
   if (!ctaLocation) return;
 
+  event.elRobleWhatsAppTracked = true;
   trackGaEvent('whatsapp_click', { cta_location: ctaLocation });
 }
 
@@ -70,5 +73,8 @@ function observeSectionViews() {
   sections.forEach((section) => sectionObserver.observe(section));
 }
 
-document.addEventListener('click', handleWhatsAppClick);
-observeSectionViews();
+if (!window.elRobleAnalyticsBound) {
+  window.elRobleAnalyticsBound = true;
+  document.addEventListener('click', handleWhatsAppClick);
+  observeSectionViews();
+}

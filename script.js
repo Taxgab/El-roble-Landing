@@ -60,6 +60,31 @@ document.addEventListener('click', (event) => {
   setMenu(false, false);
 });
 
+const compactMenu = window.matchMedia ? window.matchMedia('(max-width: 980px)') : null;
+const syncMenuToViewport = () => {
+  if (compactMenu && !compactMenu.matches && navigation?.classList.contains('open')) {
+    setMenu(false, false);
+  }
+};
+if (compactMenu) {
+  if (compactMenu.addEventListener) compactMenu.addEventListener('change', syncMenuToViewport);
+  else if (compactMenu.addListener) compactMenu.addListener(syncMenuToViewport);
+}
+
+const marquee = document.querySelector('.marquee');
+const marqueeToggle = document.querySelector('.marquee-toggle');
+if (marquee && marqueeToggle) {
+  marqueeToggle.addEventListener('click', () => {
+    const paused = marquee.classList.toggle('paused');
+    marqueeToggle.setAttribute('aria-pressed', String(paused));
+    marqueeToggle.setAttribute('aria-label', paused
+      ? 'Reanudar la animación de la franja'
+      : 'Pausar la animación de la franja');
+    const glyph = marqueeToggle.querySelector('span');
+    if (glyph) glyph.textContent = paused ? '▶' : '❚❚';
+  });
+}
+
 const revealElements = document.querySelectorAll('.reveal');
 let observer = null;
 try {
